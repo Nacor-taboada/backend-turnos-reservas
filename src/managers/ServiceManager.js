@@ -33,6 +33,36 @@ export default class ServiceManager {
       }
     }
 
+    if (typeof serviceData.name !== "string" || serviceData.name.trim() === "") {
+      throw new Error("name debe ser un texto no vacío");
+    }
+
+    if (
+      typeof serviceData.description !== "string" ||
+      serviceData.description.trim() === ""
+    ) {
+      throw new Error("description debe ser un texto no vacío");
+    }
+
+    if (
+      typeof serviceData.category !== "string" ||
+      serviceData.category.trim() === ""
+    ) {
+      throw new Error("category debe ser un texto no vacío");
+    }
+
+    if (typeof serviceData.duration !== "number" || serviceData.duration <= 0) {
+      throw new Error("duration debe ser un número mayor a 0 (en minutos)");
+    }
+
+    if (typeof serviceData.price !== "number" || serviceData.price < 0) {
+      throw new Error("price debe ser un número mayor o igual a 0");
+    }
+
+    if (typeof serviceData.available !== "boolean") {
+      throw new Error("available debe ser true o false");
+    }
+
     const newService = {
       id: this.nextId++,
       name: serviceData.name,

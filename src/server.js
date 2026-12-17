@@ -50,5 +50,19 @@ console.log("--- Eliminar ---");
 console.log(manager.deleteService(2));
 console.log(manager.deleteService(999));
 
+console.log("--- Precio inválido (debe dar error) ---");
+try {
+  manager.addService({
+    name: "Prueba",
+    description: "Prueba",
+    duration: 30,
+    price: "gratis",
+    category: "Prueba",
+    available: true,
+  });
+} catch (error) {
+  console.log("Error:", error.message);
+}
+
 console.log("--- Lista final ---");
 console.log(manager.getServices());
